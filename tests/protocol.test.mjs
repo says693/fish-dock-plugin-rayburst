@@ -89,7 +89,7 @@ test('真实 SDK 完成握手、配置存储、RPC 调用与停用闭环', async
   const hello = await host.call('host.hello', {
     protocol: 1,
     pluginId: 'says693.rayburst',
-    hostVersion: '2.2.3',
+    hostVersion: '3.0.2',
     dataDirectory: 'C:\\PluginData',
     storage: {},
     capabilities: ['storage', 'network', 'services'],

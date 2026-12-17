@@ -13,7 +13,7 @@ const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex')
 
 test('发行包只包含声明资源，所有 SHA-256 与宿主契约一致', async () => {
   const metadata = await build()
-  const bytes = fs.readFileSync(path.join(root, 'dist/rayburst.fish-plugin'))
+  const bytes = fs.readFileSync(path.join(root, 'dist/rayburst.atoll-plugin'))
   assert.equal(digest(bytes), metadata.package.sha256)
   const files = unzipSync(bytes)
   const manifest = JSON.parse(Buffer.from(files['plugin.json']).toString('utf8'))
@@ -40,19 +40,29 @@ test('发行包只包含声明资源，所有 SHA-256 与宿主契约一致', as
   const html = Buffer.from(files['page.html']).toString('utf8')
   assert.equal(/(?:src|href)=["']https?:\/\//i.test(html), false)
   assert.equal(/<script(?![^>]*\bsrc=)/.test(html), false)
-  const source = unzipSync(fs.readFileSync(path.join(root, 'dist/rayburst-fish-plugin-source.zip')))
+  assert.equal(/<script\b[^>]*\bsrc=["'][^"']*bridge\.js["']/i.test(html), false, 'page.html 不应重复加载宿主注入的 bridge.js')
+  const pageJs = Buffer.from(files['page.js']).toString('utf8')
+  assert.equal(/\bFishDock\b/.test(pageJs), false, 'page.js 不应保留 FishDock 引用')
+  assert.match(pageJs, /\bAtoll\.call\(/)
+  const bridgeJs = Buffer.from(files['sdk/browser/bridge.js']).toString('utf8')
+  assert.match(bridgeJs, /Object\.defineProperty\(window,\s*'Atoll'/)
+  assert.equal(/['"]fish:/.test(bridgeJs), false)
+  const source = unzipSync(fs.readFileSync(path.join(root, 'dist/rayburst-atoll-plugin-source.zip')))
   assert.ok(source['tests/service.test.mjs'])
   assert.ok(source['scripts/build.mjs'])
   assert.equal(Object.keys(source).some(name => name.startsWith('node_modules/') || name.startsWith('dist/')), false)
 })
 
 
-test('npm 包名符合宿主第三方插件发现规则', () => {
+test('npm 包名符合 Atoll 3.0 第三方插件发现规则', () => {
   const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
   const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'))
-  assert.match(packageJson.name, /^(?:@[a-z0-9][a-z0-9._~-]*\/)?fish-dock-plugin-[a-z0-9][a-z0-9._~-]*$/)
+  assert.equal(packageJson.name, 'atoll-plugin-rayburst')
+  assert.match(packageJson.name, /^(?:@[a-z0-9][a-z0-9._-]*\/)?atoll-plugin-[a-z0-9][a-z0-9._-]*$/)
   assert.equal(lock.name, packageJson.name)
   assert.equal(lock.packages[''].name, packageJson.name)
+  assert.equal(lock.version, packageJson.version)
+  assert.equal(lock.packages[''].version, packageJson.version)
 })
 
 test('npm 包可按发布形状被宿主商店发现', () => {

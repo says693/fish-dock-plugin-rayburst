@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import { JSDOM } from 'jsdom'
 
 const html = fs.readFileSync(new URL('../page.html', import.meta.url), 'utf8')
+const bridge = fs.readFileSync(new URL('../sdk/browser/bridge.js', import.meta.url), 'utf8')
 const utils = fs.readFileSync(new URL('../page-utils.js', import.meta.url), 'utf8')
 const script = fs.readFileSync(new URL('../page.js', import.meta.url), 'utf8')
 const gid = letter => letter.repeat(16)
@@ -32,11 +33,17 @@ async function waitFor(predicate, message = '页面状态未就绪') {
 }
 
 async function fixture(t, mode = 'external') {
-  const dom = new JSDOM(html, { url: 'https://says693.rayburst/downloads/page.html', runScripts: 'outside-only', pretendToBeVisual: true })
+  const dom = new JSDOM(html, { url: 'http://atoll-plugin.localhost/' + 'a'.repeat(64) + '/page.html', runScripts: 'outside-only', pretendToBeVisual: true })
   const calls = []
+  let followed = false
   let settings = { mode, port: 29100, pollMs: 10000, hasSecret: mode === 'external' }
-  const fishDock = {
+  const atoll = {
     setLayout() {},
+    theme: {
+      current: () => null,
+      onChange: () => () => {},
+      follow(enabled = true) { followed = enabled !== false },
+    },
     call: async (method, params) => {
       calls.push({ method, params })
       if (method === 'rayburst.settings') return settings
@@ -45,17 +52,18 @@ async function fixture(t, mode = 'external') {
         return settings
       }
       if (method === 'rayburst.snapshot') return snapshot()
-      if (method === 'rayburst.test') return { ok: true, product: 'aria2-next', version: '1.37.0' }
+      if (method === 'rayburst.test') return { ok: true, product: 'aria2-next', version: '3.1.5' }
       if (method === 'rayburst.add') return { added: params.urls.length, failed: 0, results: params.urls.map((url, index) => ({ index, ok: true, gid: gid('d') })) }
       if (method === 'rayburst.pauseAll') return { ok: true }
       if (method === 'rayburst.resumeAll') return { resumed: 1, failed: 0, blocked: 0 }
       return { ok: true }
     },
   }
-  Object.defineProperty(dom.window, 'FishDock', { value: fishDock })
+  Object.defineProperty(dom.window, 'Atoll', { value: atoll })
   dom.window.eval(utils)
   dom.window.eval(script)
   await waitFor(() => dom.window.document.querySelectorAll('.task').length === 3)
+  assert.equal(followed, true)
   t.after(() => dom.window.close())
   return { dom, calls, document: dom.window.document }
 }
@@ -168,4 +176,48 @@ test('移除确认可以通过 Escape 取消并恢复焦点', async t => {
   document.dispatchEvent(new document.defaultView.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
   assert.equal(document.activeElement.textContent, '移除')
   assert.equal(calls.some(row => row.method === 'rayburst.action'), false)
+})
+
+test('真实 Atoll 3.0 浏览器桥通过 atoll:* 消息完成握手、液态玻璃主题联动与业务调用', async t => {
+  const ticket = 'b'.repeat(64)
+  const dom = new JSDOM(html, { url: `http://atoll-plugin.localhost/${ticket}/page.html`, runScripts: 'outside-only', pretendToBeVisual: true })
+  t.after(() => dom.window.close())
+  const posted = []
+  const reply = data => {
+    dom.window.dispatchEvent(new dom.window.MessageEvent('message', { data, source: dom.window }))
+  }
+  dom.window.postMessage = msg => {
+    posted.push(msg)
+    if (msg?.type === 'atoll:ready') {
+      queueMicrotask(() => reply({
+        type: 'atoll:theme',
+        ticket,
+        mode: 'dark',
+        dockMode: 'glass',
+        colors: { '--dock-glass-card': 'rgba(28, 30, 42, 0.22)', '--dock-accent': '#5e9bff' },
+        appearance: { glass: { enabled: true, cardOp: 22, cardBlur: 16 } },
+      }))
+    } else if (msg?.type === 'atoll:call') {
+      const result = msg.method === 'rayburst.settings'
+        ? { mode: 'bundled', port: 29100, pollMs: 10000, hasSecret: false }
+        : msg.method === 'rayburst.snapshot'
+          ? snapshot()
+          : { ok: true }
+      queueMicrotask(() => reply({ type: 'atoll:result', ticket, id: msg.id, result }))
+    }
+  }
+  dom.window.eval(bridge)
+  assert.equal(typeof dom.window.Atoll?.call, 'function')
+  assert.equal(typeof dom.window.Atoll?.theme?.follow, 'function')
+  assert.equal(dom.window.FishDock, undefined)
+  dom.window.eval(utils)
+  dom.window.eval(script)
+  await waitFor(() => dom.window.document.querySelectorAll('.task').length === 3)
+  assert.equal(posted.filter(msg => msg?.type === 'atoll:ready').length, 1)
+  assert.equal(posted.some(msg => msg?.type === 'atoll:call' && msg.method === 'rayburst.snapshot'), true)
+  assert.equal(dom.window.document.documentElement.dataset.dockTheme, 'dark')
+  assert.equal(dom.window.document.documentElement.dataset.dockMode, 'glass')
+  assert.equal(dom.window.document.documentElement.dataset.dockGlass, '1')
+  assert.equal(dom.window.document.documentElement.style.getPropertyValue('--dock-glass-card-blur'), '16px')
+  assert.ok(dom.window.document.querySelector('style[data-atoll-follow="1"]'))
 })

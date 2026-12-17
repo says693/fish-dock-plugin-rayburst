@@ -2,7 +2,7 @@
 
 ## 支持版本
 
-当前支持 `1.0.x`。安全问题修复后通过 GitHub Release 发布新版本。
+当前支持 `2.0.x`（Atoll 3.0+）。安全问题修复后通过 GitHub Release 发布新版本。
 
 ## 报告漏洞
 
@@ -12,7 +12,7 @@
 
 ## 安全设计
 
-- RPC 密钥仅通过 FISH-Dock `writeSecret` 保存，页面只读取 `hasSecret`。
+- RPC 密钥仅通过 Atoll `writeSecret` 保存，页面只读取 `hasSecret`。
 - 插件仅连接本机回环地址，不开放远程 RPC 配置。
 - 页面不加载远程脚本、字体、图片或遥测服务。
 - 移除任务不删除磁盘文件，页面移除操作需要二次确认。

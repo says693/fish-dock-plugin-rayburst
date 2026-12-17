@@ -65,8 +65,8 @@ export async function build() {
   const sourceBytes = Buffer.from(zipSync(sourceEntries, { level: 9 }))
   const dist = path.join(ROOT, 'dist')
   fs.mkdirSync(dist, { recursive: true })
-  const packageName = 'rayburst.fish-plugin'
-  const sourceName = 'rayburst-fish-plugin-source.zip'
+  const packageName = 'rayburst.atoll-plugin'
+  const sourceName = 'rayburst-atoll-plugin-source.zip'
   const downloadBase = `${REPOSITORY}/releases/download/v${manifest.version}`
   fs.writeFileSync(path.join(dist, packageName), packageBytes)
   fs.writeFileSync(path.join(dist, sourceName), sourceBytes)
@@ -77,7 +77,7 @@ export async function build() {
     plugins: [{
       id: manifest.id,
       name: manifest.name,
-      description: '在 FISH-Dock 中使用内置 Aria2 Next 添加和管理下载任务',
+      description: '在 Atoll 中使用内置 Aria2 Next 添加和管理下载任务',
       authors: ['says693'],
       version: manifest.version,
       hostApi: manifest.hostApi,

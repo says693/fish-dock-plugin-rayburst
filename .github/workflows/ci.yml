@@ -32,11 +32,11 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Verify Dock package and catalog
+      - name: Verify Atoll package and catalog
         run: npm run verify
       - name: Upload verified artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: rayburst-fish-plugin
+          name: rayburst-atoll-plugin
           path: dist/
           retention-days: 7

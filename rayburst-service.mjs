@@ -372,7 +372,7 @@ export class RayburstService {
       tasks,
       truncated: { waiting: waiting.length >= WAITING_LIMIT, stopped: stopped.length >= STOPPED_LIMIT },
     }
-    // 宿主页面的单条业务响应上限为 1 MiB；为 JSON 帧包装预留余量。
+    // Atoll 3.0 宿主单行协议上限为 2 MiB；保持 850,000 字节的保守预算，为 JSON 帧包装预留余量。
     while (Buffer.byteLength(JSON.stringify(snapshot)) > 850_000 && snapshot.tasks.length > 1) {
       const dropped = snapshot.tasks.pop()
       if (FINISHED_STATES.has(dropped.status)) snapshot.truncated.stopped = true

@@ -130,7 +130,7 @@ async function refresh(silent = false) {
   state.refreshing = true
   if (!silent) setStatus('busy', '正在读取 Rayburst 任务…')
   try {
-    state.snapshot = await FishDock.call('rayburst.snapshot', {})
+    state.snapshot = await Atoll.call('rayburst.snapshot', {})
     render()
     setConnection(true, '已连接')
     if (!silent || state.connectionError) setStatus('ok', '已连接，任务列表已更新')
@@ -222,7 +222,7 @@ function showSettings(settings) {
 }
 
 async function loadSettings() {
-  showSettings(await FishDock.call('rayburst.settings', {}))
+  showSettings(await Atoll.call('rayburst.settings', {}))
 }
 
 async function saveSettings() {
@@ -233,7 +233,7 @@ async function saveSettings() {
     secret: $('secret').value,
     clearSecret: $('clear-secret').checked,
   })
-  showSettings(await FishDock.call('rayburst.saveSettings', input))
+  showSettings(await Atoll.call('rayburst.saveSettings', input))
 }
 
 $('mode').onchange = updateEngineFields
@@ -254,14 +254,14 @@ $('refresh').onclick = () => run(async () => {
 $('filter').onchange = () => { state.filter = $('filter').value; render() }
 $('search').oninput = () => { state.query = $('search').value; render() }
 
-// Dock 的 iframe 不允许原生表单提交；在执行 RPC 前仍使用原生约束校验。
+// Atoll 插件页的 iframe 不允许原生表单提交；在执行 RPC 前仍使用原生约束校验。
 function onFormAction(button, form, operation) {
   $(button).onclick = () => { if ($(form).reportValidity()) void run(operation) }
 }
 
 onFormAction('add-submit', 'add-panel', async () => {
   const links = $('urls').value.split(/\r?\n/).map(value => value.trim()).filter(Boolean)
-  const result = await FishDock.call('rayburst.add', { urls: links, filename: $('filename').value })
+  const result = await Atoll.call('rayburst.add', { urls: links, filename: $('filename').value })
   if (result.failed) {
     const failed = result.results.filter(row => !row.ok)
     $('urls').value = failed.map(row => links[row.index]).join('\n')
@@ -285,7 +285,7 @@ onFormAction('settings-save', 'settings-panel', async () => {
 onFormAction('test-connection', 'settings-panel', async () => {
   await saveSettings()
   scheduleRefresh()
-  const result = await FishDock.call('rayburst.test', {})
+  const result = await Atoll.call('rayburst.test', {})
   await refresh(true)
   return `连接成功：${result.product} ${result.version}`
 })
@@ -299,13 +299,13 @@ for (const [field, button] of [['filename', 'add-submit'], ['port', 'settings-sa
 }
 
 $('pause-all').onclick = () => run(async () => {
-  await FishDock.call('rayburst.pauseAll', {})
+  await Atoll.call('rayburst.pauseAll', {})
   await refresh(true)
   return '已暂停全部下载任务'
 })
 
 $('resume-all').onclick = () => run(async () => {
-  const result = await FishDock.call('rayburst.resumeAll', {})
+  const result = await Atoll.call('rayburst.resumeAll', {})
   await refresh(true)
   const parts = [`已恢复 ${result.resumed} 个任务`]
   if (result.blocked) parts.push(`${result.blocked} 个需在 Rayburst 中选择文件`)
@@ -331,10 +331,10 @@ $('tasks').addEventListener('click', event => {
   }
   void run(async () => {
     if (action === 'reveal') {
-      await FishDock.call('rayburst.reveal', { gid })
+      await Atoll.call('rayburst.reveal', { gid })
       return '已打开所在文件夹'
     }
-    await FishDock.call('rayburst.action', { gid, action })
+    await Atoll.call('rayburst.action', { gid, action })
     clearPendingRemove()
     await refresh(true)
     return action === 'pause' ? '任务已暂停' : action === 'resume' ? '任务已恢复' : '任务记录已移除，文件未删除'
@@ -363,6 +363,8 @@ window.addEventListener('pagehide', () => {
   if (state.refreshTimer) clearTimeout(state.refreshTimer)
   if (state.removeTimer) clearTimeout(state.removeTimer)
 })
+
+if (typeof Atoll !== 'undefined') Atoll.theme?.follow?.(true)
 
 void (async () => {
   try {

@@ -5,8 +5,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const version = '3.1.1'
-const commit = '1b8fb72fcf63dc9e78807f20039708184bce0ad2'
+const version = '3.1.5'
+const commit = '86d0a1b18eb0637bf299ac45b37952b34ddff038'
 const repo = 'AnInsomniacy/aria2-next'
 const exe = `aria2-next-${version}-windows-x86_64.exe`
 export const engine = {
@@ -16,14 +16,14 @@ export const engine = {
   binary: {
     name: exe,
     url: `https://github.com/${repo}/releases/download/v${version}/${exe}`,
-    bytes: 18334208,
-    sha256: '33f13b297ebe219b99f098b1b21c9ec34eff90e20ed106cf3c86b210a7567351',
+    bytes: 18385920,
+    sha256: 'd75ad2c0df54f55bfbbac368b891328e4d5cedafce2b7f78ce58663474b5b9ca',
   },
   source: {
     name: `aria2-next-${version}-source.tar.gz`,
     url: `https://codeload.github.com/${repo}/tar.gz/${commit}`,
-    bytes: 41323480,
-    sha256: 'e8e51902807737df512971709a0e143c134ed411e33c6a6037c9ca53992b4326',
+    bytes: 41337923,
+    sha256: '3567107dad38e85a2effcd80b79dfbd2683eee017a027537c6eb5413d99cdfb4',
   },
 }
 
