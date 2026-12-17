@@ -7,14 +7,14 @@ body:
     id: version
     attributes:
       label: 插件版本
-      placeholder: 1.0.0
+      placeholder: 2.0.0
     validations:
       required: true
   - type: textarea
     id: environment
     attributes:
       label: 环境
-      description: FISH-Dock、Rayburst、Node.js 与 Windows 版本
+      description: Atoll、Rayburst、Node.js 与 Windows 版本
     validations:
       required: true
   - type: textarea

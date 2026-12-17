@@ -45,7 +45,7 @@ export class BundledEngine {
       throw new PluginError('ENGINE_MISSING', '插件包缺少内置下载引擎，请重新导入完整安装包')
     }
     if (!this.dataDirectory || !path.isAbsolute(this.dataDirectory)) {
-      throw new PluginError('ENGINE_DATA', 'FISH-Dock 未提供有效的插件数据目录')
+      throw new PluginError('ENGINE_DATA', 'Atoll 未提供有效的插件数据目录')
     }
     const workDir = path.join(this.dataDirectory, 'engine')
     const stateDir = path.join(workDir, 'state')

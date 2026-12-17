@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   release:
-    if: github.repository == 'says693/fish-dock-plugin-rayburst'
+    if: github.repository == 'says693/fish-dock-plugin-rayburst' || github.repository == 'says693/atoll-plugin-rayburst'
     permissions:
       contents: write
       id-token: write
@@ -54,7 +54,7 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
-      - name: Verify Dock package and catalog
+      - name: Verify Atoll package and catalog
         run: npm run verify
       - name: Validate version and release notes
         shell: pwsh
@@ -69,8 +69,8 @@ jobs:
           $tag = $env:RELEASE_TAG
           $engineSource = (Get-Content -Raw 'dist/manifest.json' | ConvertFrom-Json).engineSource.file
           $assets = @(
-            "dist/rayburst.fish-plugin",
-            "dist/rayburst-fish-plugin-source.zip",
+            "dist/rayburst.atoll-plugin",
+            "dist/rayburst-atoll-plugin-source.zip",
             "dist/$engineSource",
             "dist/SHA256SUMS.txt",
             "dist/manifest.json",
@@ -80,9 +80,9 @@ jobs:
           if ($LASTEXITCODE -eq 0) {
             gh release upload $tag $assets --repo $env:GITHUB_REPOSITORY --clobber
             if ($LASTEXITCODE -ne 0) { throw "Release asset upload failed" }
-            gh release edit $tag --repo $env:GITHUB_REPOSITORY --title "Rayburst FISH-Dock 插件 $tag" --notes-file "dist/RELEASE_NOTES.md"
+            gh release edit $tag --repo $env:GITHUB_REPOSITORY --title "Rayburst Atoll 插件 $tag" --notes-file "dist/RELEASE_NOTES.md"
           } else {
-            gh release create $tag $assets --repo $env:GITHUB_REPOSITORY --title "Rayburst FISH-Dock 插件 $tag" --notes-file "dist/RELEASE_NOTES.md" --verify-tag
+            gh release create $tag $assets --repo $env:GITHUB_REPOSITORY --title "Rayburst Atoll 插件 $tag" --notes-file "dist/RELEASE_NOTES.md" --verify-tag
           }
           if ($LASTEXITCODE -ne 0) { throw "Release publication failed" }
       - name: Publish verified npm package with OIDC

@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "says693.rayburst",
   "name": "Rayburst 下载",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "hostApi": 1,
   "platforms": [
     "windows-x86_64"
@@ -29,22 +29,22 @@
     }
   ],
   "files": {
-    "package.json": "dca1409530e04ab5d8a839992507373b8f21aeca57c0db6e2545b599d7caceac",
-    "README.md": "71c15d8e0ff9f242a02ecdc3ccd1a97c7400467a6ab5116255f0e11a30592f24",
+    "package.json": "6170d35c55b456f09d48e5699f9de2d26cba4fca73d8e677362eb43cb4997d14",
+    "README.md": "c791dfbb626f087bddeb0abb5a63011b67d0d5680f816ee5f5e25f1f59237b4a",
     "LICENSE": "db8b4b053ee107d49f22c15cf56117638afb3575c81fcd7188d272c9a90de345",
-    "THIRD_PARTY_NOTICES.md": "dbc3b13c784a203ccf4758bd8010448702eed1a386e13913e73315b024ee46a0",
-    "backend.mjs": "302c9afa82a84fb544d9562bb4659b2c7765c23382d3f6638b231051fbc100c7",
-    "rayburst-service.mjs": "6b4cb028b7f5bd049c34268f0d601d473f0c9aa539e54c343cae9059bd67e233",
-    "bundled-engine.mjs": "732750378483f44dd41961bdeb95fe7f15ce63ec3163c5a97493f534edf13ced",
-    "page.html": "6e2d40bc8eac1e0acda4e07ebeceda147fce55e6f831d427ca397bd7cdb66502",
-    "page.css": "654617708ab295a710b7f3a7b9aefdb3998d230360a174d1cbe9b9d332eaa3e8",
-    "page.js": "40e214d66a5a25e75652aa13d4027187c66f48a10b946c1940f32111a8905e0a",
+    "THIRD_PARTY_NOTICES.md": "45c60304bfce5e41c6a34631488a289216f334ae8cf2a0683f89e51c515391bc",
+    "backend.mjs": "b1576f3357d4098f3db2291b38ec33a3f4c7d89dff8d5ca9f4ba849416776050",
+    "rayburst-service.mjs": "4d03cd85c6e6fde819fd0768014a1bdb26e11e3e98c8c20c720e671ca5960a0c",
+    "bundled-engine.mjs": "076b2ccf239b9e7b99ce9e6917551de29ae1146e6a68b96d2938a4dd3302c4c9",
+    "page.html": "8fa459b4921973ba36cf1146ef3f21f27f018477a6e58df2af2367edd182f0e5",
+    "page.css": "330964afa245728b75838b1822267800ec8b0b0daaa99425c801b6d4cdafa9bd",
+    "page.js": "0c84e934850c60dc1b626413f8bcae8e5ff2b6261edcf78fc1267fbb79d1c98b",
     "page-utils.js": "f2c87f61eb954dc1b5aa816331ecdf667f2ae56536348ceb926337a24aa953d2",
-    "sdk/node/plugin.mjs": "f51558b6f4be03b957977f85eb2550283f0556e311a249c7b8f8e90870327b64",
-    "sdk/browser/bridge.js": "0d780e594bdf368fab6b8b43fe299e93fed4621161108ee3cf64c446cff3a39b",
+    "sdk/node/plugin.mjs": "0a796597b5c948f5d6e6c3cddb0fdc6674b52e7c32309c360ecbb985760dcc09",
+    "sdk/browser/bridge.js": "61ef469d1f50e71a765887852e12a922c6995f57935f5510de9b07cccec6acc3",
     "sdk/LICENSE.txt": "c790de22db0116563e473ee71383d4cd574fe2989cdd21dfec50890e1e8a9065",
-    "vendor/aria2-next.exe": "33f13b297ebe219b99f098b1b21c9ec34eff90e20ed106cf3c86b210a7567351",
-    "vendor/aria2-next-licenses.txt": "98b587a0edcf31a4b812d4ad98968104d2c823c2011bfad0625dd2ba227291ee"
+    "vendor/aria2-next.exe": "d75ad2c0df54f55bfbbac368b891328e4d5cedafce2b7f78ce58663474b5b9ca",
+    "vendor/aria2-next-licenses.txt": "d0c42d516a4241f1ad390dc5f1e519c5c229a2e4a6e8e191202feece6275ae8c"
   },
   "behaviors": {
     "autostart": false

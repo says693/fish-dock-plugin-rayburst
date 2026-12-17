@@ -1,7 +1,7 @@
 {
-  "name": "fish-dock-plugin-rayburst",
-  "version": "1.1.0",
-  "description": "Standalone Rayburst download manager plugin for FISH-Dock with bundled Aria2 Next",
+  "name": "atoll-plugin-rayburst",
+  "version": "2.0.0",
+  "description": "Standalone Rayburst download manager plugin for Atoll with bundled Aria2 Next",
   "author": "says693",
   "type": "module",
   "os": [
@@ -34,7 +34,7 @@
     "vendor/aria2-next-licenses.txt"
   ],
   "scripts": {
-    "check": "node --check backend.mjs && node --check rayburst-service.mjs && node --check bundled-engine.mjs && node --check page.js && node --check page-utils.js && node --check scripts/prepare-engine.mjs && node --check scripts/build.mjs && node --check scripts/verify-package.mjs && node --check scripts/assert-release.mjs",
+    "check": "node --check backend.mjs && node --check rayburst-service.mjs && node --check bundled-engine.mjs && node --check page.js && node --check page-utils.js && node --check sdk/node/plugin.mjs && node --check sdk/browser/bridge.js && node --check scripts/prepare-engine.mjs && node --check scripts/build.mjs && node --check scripts/verify-package.mjs && node --check scripts/assert-release.mjs",
     "test": "node --test tests/*.test.mjs",
     "vendor:engine": "node scripts/prepare-engine.mjs",
     "build": "node scripts/build.mjs",
@@ -51,8 +51,8 @@
   },
   "homepage": "https://github.com/says693/fish-dock-plugin-rayburst#readme",
   "keywords": [
-    "fish-dock",
-    "fishdock",
+    "atoll",
+    "atoll-plugin",
     "rayburst",
     "download-manager",
     "aria2",

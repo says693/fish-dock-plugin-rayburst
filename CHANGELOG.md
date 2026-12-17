@@ -2,6 +2,22 @@
 
 本项目遵循 Keep a Changelog 格式，并使用语义化版本。
 
+## [2.0.0]
+
+### 破坏性变更（迁移至 Atoll 3.0）
+
+- 将宿主目标从 FISH-Dock 2.x 迁移至 Atoll 3.0.0+（不兼容旧版 FISH-Dock 2.x）。
+- npm 包名变更为 `atoll-plugin-rayburst`，符合 Atoll 3.0 `plugin_thirdparty.rs` 第三方插件命名与短名检索规则。
+- 发行归档扩展名变更为 `rayburst.atoll-plugin`，源码包变更为 `rayburst-atoll-plugin-source.zip`。
+- 浏览器页面调用从 `window.FishDock` 迁移至 `window.Atoll`，并移除 `page.html` 中对 `sdk/browser/bridge.js` 的重复 `<script>` 引用，避免与宿主自动注入的 `/_atoll_bridge.js` 发生不可重定义属性冲突。
+- 同步 Atoll 3.0 官方 `sdk/node/plugin.mjs`（2 MiB 协议帧上限）与 `sdk/browser/bridge.js`（`atoll:*` 消息协议与 `window.Atoll.theme`）。
+
+### 变更与新增
+
+- 内置下载内核从 Aria2 Next 3.1.1 升级至 3.1.5（修复开放尾部 `Content-Range` 单连接退化、忽略 Range 服务端重启进度停滞及 `aria2.probe` 单字节响应误报文件大小问题），同步固定验证二进制与对应源码 SHA-256。
+- 接入 `Atoll.theme.follow(true)` 与 `:root[data-dock-glass="1"]` 样式，支持 Atoll 3.0 液态玻璃主题联动并保留减弱透明、不支持 `backdrop-filter` 及高对比度降级。
+- 补充真实 Atoll 3.0 浏览器桥（`atoll:ready`、`atoll:theme`、`atoll:call`/`atoll:result`）集成测试与打包契约断言。
+
 ## [1.1.0]
 
 - 安装包内置 Windows x64 Aria2 Next 3.1.1；新安装无需启动 Rayburst、手填 RPC 或单独配置 Node.js。

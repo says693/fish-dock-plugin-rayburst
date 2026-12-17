@@ -121,7 +121,63 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6p
 }
 
 .stat strong, .task-meta, #port { font-variant-numeric: tabular-nums; }
+:root[data-dock-glass="1"],
+:root[data-dock-glass="1"] body {
+  background: transparent;
+}
+:root[data-dock-glass="1"] .banner,
+:root[data-dock-glass="1"] .stat,
+:root[data-dock-glass="1"] .card,
+:root[data-dock-glass="1"] .task-section {
+  background: var(--dock-glass-card, rgba(28, 30, 42, 0.22));
+  -webkit-backdrop-filter: blur(var(--dock-glass-card-blur, 12px)) saturate(1.35);
+  backdrop-filter: blur(var(--dock-glass-card-blur, 12px)) saturate(1.35);
+  border: 1px solid var(--dock-glass-border, rgba(255, 255, 255, 0.16));
+}
+:root[data-dock-glass="1"] .task,
+:root[data-dock-glass="1"] input:not([type=checkbox]),
+:root[data-dock-glass="1"] select,
+:root[data-dock-glass="1"] textarea {
+  background: var(--dock-glass-control, rgba(42, 46, 62, 0.28));
+  border-color: var(--dock-glass-border, rgba(255, 255, 255, 0.16));
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-dock-glass="1"] .banner,
+  :root[data-dock-glass="1"] .stat,
+  :root[data-dock-glass="1"] .card,
+  :root[data-dock-glass="1"] .task-section {
+    background: var(--layer-1);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root[data-dock-glass="1"] .task,
+  :root[data-dock-glass="1"] input:not([type=checkbox]),
+  :root[data-dock-glass="1"] select,
+  :root[data-dock-glass="1"] textarea {
+    background: var(--layer-2);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-dock-glass="1"],
+  :root[data-dock-glass="1"] body {
+    background: var(--layer-2);
+  }
+  :root[data-dock-glass="1"] .banner,
+  :root[data-dock-glass="1"] .stat,
+  :root[data-dock-glass="1"] .card,
+  :root[data-dock-glass="1"] .task-section {
+    background: var(--layer-1);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root[data-dock-glass="1"] .task,
+  :root[data-dock-glass="1"] input:not([type=checkbox]),
+  :root[data-dock-glass="1"] select,
+  :root[data-dock-glass="1"] textarea {
+    background: var(--layer-2);
+  }
+}
 @media (forced-colors: active) {
-  .task, .card, .task-section, .stat, .banner { border: 1px solid CanvasText; }
+  .task, .card, .task-section, .stat, .banner { border: 1px solid CanvasText; background: Canvas; }
   .connection > span { border: 1px solid CanvasText; }
 }
